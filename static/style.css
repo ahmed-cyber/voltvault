@@ -101,3 +101,13 @@ pre { padding: 12px; border-radius: 8px; white-space: pre-wrap; word-break: brea
 .behave.bad { background: var(--bad-bg); border: 1px solid var(--bad-line); }
 .behave.good { background: var(--ok-bg); border: 1px solid var(--ok-line); }
 .behave h4 { margin: 0 0 6px; }
+
+/* learn: example commands */
+.example { margin: 10px 0; }
+.example-head { display: flex; justify-content: space-between; align-items: center;
+  background: #eef1f4; border: 1px solid var(--line); border-bottom: 0;
+  border-radius: 8px 8px 0 0; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+.example-head .copy-btn { background: var(--brand); color: #fff; border: 0;
+  border-radius: 6px; padding: 3px 12px; font-size: 12px; cursor: pointer; font-weight: 600; }
+.example-head .copy-btn:hover { background: var(--brand-dark); }
+.example pre.code { margin: 0; border-radius: 0 0 8px 8px; }

@@ -1,0 +1,26 @@
+name: 🐞 Bug report
+description: Something in the lab is broken (a page errors, a lab doesn't toggle, a typo)
+title: "[Bug] <short description>"
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start the app with ./run.sh
+        2. Go to /...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS / Python version
+      placeholder: macOS 14 / Python 3.12

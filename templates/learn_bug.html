@@ -26,6 +26,22 @@
   {% for step in bug.test_steps %}<li>{{ step }}</li>{% endfor %}
 </ol>
 
+{% if bug.examples %}
+<h3>Example commands</h3>
+<p style="color:var(--muted);font-size:13px">Starter commands to copy, run, and adapt. Where a
+  payload is yours to work out, you'll see <code>YOUR_..._HERE</code> — fill it in.
+  (The server must be running at <code>127.0.0.1:5000</code>.)</p>
+{% for ex in bug.examples %}
+<div class="example">
+  <div class="example-head">
+    <span>{{ ex.label }}</span>
+    <button type="button" class="copy-btn" data-code="{{ ex.code|e }}">Copy</button>
+  </div>
+  <pre class="code">{{ ex.code }}</pre>
+</div>
+{% endfor %}
+{% endif %}
+
 <div class="cols2" style="margin-top:16px">
   <div class="behave bad">
     <h4>❌ Vulnerable behaviour</h4>

@@ -1,0 +1,55 @@
+name: 💡 New lab proposal
+description: Propose a new vulnerability lab to add to VoltVault
+title: "[Lab] <vulnerability name>"
+labels: ["new-lab"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing a lab! Describing it here first lets us agree on the approach
+        before any code is written. Keep it educational and localhost-only.
+  - type: input
+    id: vuln
+    attributes:
+      label: Vulnerability
+      description: What class of bug is this? (e.g. SSRF, XXE, open redirect, JWT none-alg)
+      placeholder: Server-Side Request Forgery (SSRF)
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is the bug?
+      description: A few sentences on what it is and why it happens.
+    validations:
+      required: true
+  - type: textarea
+    id: feature
+    attributes:
+      label: Where would it live in the shop?
+      description: Which store feature would host it? (e.g. "an avatar-by-URL fetcher on the profile page")
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: How would a learner test it?
+      description: The technique/steps (not the exact payload).
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What's the fix?
+      description: How the secure (safe-mode) version should behave.
+    validations:
+      required: true
+  - type: dropdown
+    id: contributing
+    attributes:
+      label: Do you want to build it?
+      options:
+        - "I'd like to open a PR for this"
+        - "I'm proposing it for someone else to build"
+    validations:
+      required: true

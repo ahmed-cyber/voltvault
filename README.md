@@ -105,6 +105,19 @@ SECURE_VERSION.md   full fix code for every bug
 run.sh / run.bat    one-command setup + run
 ```
 
+## Contributing
+
+New labs and improvements are welcome!
+
+- 💡 **Propose a new lab** — [open an issue](../../issues/new/choose) with the *New lab
+  proposal* template.
+- 🐞 **Report a problem** — open a *Bug report* issue.
+- 🔧 **Submit a change** — fork, branch, make your change (each lab must toggle between a
+  vulnerable and a fixed path), and open a pull request.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow. Merged PRs keep your name as
+the author, so you get credit in the project history.
+
 ## Learning more
 
 - OWASP Top 10 — https://owasp.org/Top10/

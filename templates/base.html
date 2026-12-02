@@ -50,6 +50,19 @@
     {% block content %}{% endblock %}
   </main>
 
+  <script>
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.copy-btn');
+      if (!btn) return;
+      var code = btn.getAttribute('data-code');
+      navigator.clipboard.writeText(code).then(function () {
+        var old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = old; }, 1200);
+      });
+    });
+  </script>
+
   <footer class="site-footer">
     VoltVault security lab · <a href="/learn">All labs</a> ·
     Intentionally vulnerable, for local learning only.
