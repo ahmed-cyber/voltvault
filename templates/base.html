@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}VoltVault{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ 'mode-safe' if safe_mode else 'mode-vuln' }}">
+  <div class="warnbar">⚠ INTENTIONALLY VULNERABLE — localhost learning lab — never deploy</div>
+
+  <header class="site-header">
+    <a class="brand" href="/">⚡ VoltVault</a>
+    <nav class="main-nav">
+      <a href="/catalog">Shop</a>
+      <a href="/search">Search</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/learn">Learn</a>
+    </nav>
+    <div class="header-right">
+      <a href="/cart" class="cart-link">Cart <span class="badge">{{ cart_count }}</span></a>
+      {% if current_user %}
+        <a href="/account/profile">{{ current_user }}</a>
+        <a href="/orders">Orders</a>
+        <a href="/logout">Log out</a>
+      {% else %}
+        <a href="/login">Log in</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="modebar">
+    <form method="post" action="/settings/safe-mode">
+      <input type="hidden" name="next" value="{{ request.full_path }}">
+      <span class="mode-label">
+        Mode:
+        <strong class="{{ 'ok-text' if safe_mode else 'bad-text' }}">
+          {{ 'SECURE (fixed code)' if safe_mode else 'VULNERABLE' }}
+        </strong>
+      </span>
+      <label class="switch">
+        <input type="checkbox" name="safe_mode" onchange="this.form.submit()" {{ 'checked' if safe_mode }}>
+        <span>Safe mode</span>
+      </label>
+      <span class="mode-hint">Flips every lab between the vulnerable and the fixed code. You can also add <code>?safe=1</code> to any URL.</span>
+    </form>
+  </div>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    VoltVault security lab · <a href="/learn">All labs</a> ·
+    Intentionally vulnerable, for local learning only.
+  </footer>
+</body>
+</html>

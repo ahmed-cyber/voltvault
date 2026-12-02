@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="background:linear-gradient(135deg,#1f6feb,#153e8a);color:#fff;border:0">
+  <h1>VoltVault</h1>
+  <p style="max-width:620px">A deliberately insecure electronics store you run on your own machine
+  to learn web security hands-on. Shop around, then break it. Every lab flips between a
+  <strong>vulnerable</strong> and a <strong>fixed</strong> version so you can see the
+  difference.</p>
+  <p style="margin-top:14px">
+    <a class="btn" href="/learn" style="background:#fff;color:#1f6feb">Start learning →</a>
+    <a class="btn" href="/catalog" style="background:rgba(255,255,255,.2)">Browse the shop</a>
+  </p>
+</div>
+
+<h3>Featured products</h3>
+<div class="grid">
+  {% for id, name, price, desc in featured %}
+  <div class="card product">
+    <h3><a href="/part?id={{ id }}">{{ name }}</a></h3>
+    <div class="price">${{ price }}</div>
+    <div class="desc">{{ desc }}</div>
+    <form class="inline-form" method="post" action="/cart/add">
+      <input type="hidden" name="id" value="{{ id }}">
+      <input type="hidden" name="next" value="/">
+      <button class="btn-sm" type="submit">Add to cart</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+
+<h3>New here?</h3>
+<p>Open <a href="/learn">Learn</a> for the full catalog of {{ '16' }} vulnerabilities, each
+with step-by-step “test it yourself” instructions. Toggle <strong>Safe mode</strong> (top
+bar) any time to compare the fixed behaviour.</p>
+{% endblock %}

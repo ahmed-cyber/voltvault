@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import lab_banner %}
+{% block title %}Order — VoltVault{% endblock %}
+{% block content %}
+{{ lab_banner("idor", "IDOR — Broken Access Control") }}
+<h1>Order Detail</h1>
+<p>Signed in as <strong>{{ current_user }}</strong>. <a href="/orders">Back to my orders</a></p>
+<form method="get" style="margin:10px 0">
+  <label>Order ID</label>
+  <input type="text" name="id" value="{{ oid }}" style="max-width:300px">
+  <input type="hidden" name="safe" value="{{ '1' if safe_mode else '0' }}">
+  <button type="submit">View</button>
+</form>
+{% if o %}
+  <div class="card">
+    <h2>Order #{{ o[0] }}</h2>
+    <p><strong>Item:</strong> {{ o[2] }}</p>
+    <p><strong>Total:</strong> ${{ o[3] }}</p>
+    <p><strong>Ship to:</strong> {{ o[4] }}</p>
+    <p><strong>Note:</strong> {{ o[5] }}</p>
+  </div>
+{% else %}<p>Order not found.</p>{% endif %}
+{% endblock %}

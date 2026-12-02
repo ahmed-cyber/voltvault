@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import lab_banner %}
+{% block title %}Account Login — VoltVault{% endblock %}
+{% block content %}
+{{ lab_banner("auth-brute-force", "Authentication") }}
+<h1>Account Login</h1>
+<p>Loyalty-account login. No SQL injection here — the weaknesses are in the account logic:
+   weak hashing, no rate limit, and (in vulnerable mode) different messages that leak which
+   usernames exist.</p>
+<form method="post" style="max-width:480px">
+  <label>Username</label><input type="text" name="username" autocomplete="off">
+  <label>Password</label><input type="text" name="password" autocomplete="off">
+  <input type="hidden" name="safe" value="{{ '1' if safe_mode else '0' }}">
+  <button type="submit" style="margin-top:12px">Log in</button>
+</form>
+{% if error %}<p class="error" style="max-width:480px">{{ error }}</p>{% endif %}
+{% endblock %}

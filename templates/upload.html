@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_macros.html" import lab_banner %}
+{% block title %}Upload — VoltVault{% endblock %}
+{% block content %}
+{{ lab_banner("file-upload", "Unrestricted File Upload") }}
+<h1>Upload a Receipt</h1>
+<p>Attach a receipt or photo for a return.
+  {% if safe_mode %}Allowed types: png, jpg, gif, pdf, txt.{% else %}(Any file type is accepted.){% endif %}</p>
+<form method="post" enctype="multipart/form-data">
+  <input type="file" name="file">
+  <input type="hidden" name="safe" value="{{ '1' if safe_mode else '0' }}">
+  <button type="submit" style="margin-top:10px">Upload</button>
+</form>
+{% if saved %}<p class="ok">Uploaded <strong>{{ saved }}</strong>.</p>{% endif %}
+{% if error %}<p class="error" style="max-width:520px">{{ error }}</p>{% endif %}
+{% if files %}
+<h3>Uploaded files</h3>
+<ul>{% for f in files %}<li><a href="/uploads/{{ f }}{{ '?safe=1' if safe_mode else '' }}">{{ f }}</a></li>{% endfor %}</ul>
+{% endif %}
+<p style="color:var(--muted);font-size:13px">
+  {% if safe_mode %}Files download instead of rendering, and names are server-generated.
+  {% else %}Files are served inline from <code>/uploads/&lt;name&gt;</code> on this origin —
+  think about uploading an <code>.html</code> file.{% endif %}</p>
+{% endblock %}

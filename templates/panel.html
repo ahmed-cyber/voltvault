@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import lab_banner %}
+{% block title %}Panel — VoltVault{% endblock %}
+{% block content %}
+{{ lab_banner("cookie-tamper", "Editable Role Cookie") }}
+<h1>Account Panel</h1>
+<p>Signed in as <strong>{{ user }}</strong>, role <strong>{{ role }}</strong>.
+   <a href="/account/logout">Log out</a></p>
+{% if flag %}
+  <div class="ok"><strong>Admin area.</strong> {{ flag }}</div>
+{% else %}
+  <p>Standard member area. Admins see more here.</p>
+  <p style="color:var(--muted);font-size:13px">
+    {% if safe_mode %}Your role comes from the signed session — editing the cookie won't help.
+    {% else %}Your role is stored in the <code>auth_role</code> cookie.{% endif %}</p>
+{% endif %}
+{% endblock %}

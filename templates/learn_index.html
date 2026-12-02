@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Learn — VoltVault{% endblock %}
+{% block content %}
+<h1>Vulnerability Catalog</h1>
+<p>{{ bugs|length }} hands-on labs. Each page explains the bug, walks you through testing it
+   yourself, and shows the vulnerable vs. secure behaviour. Use the <strong>Safe mode</strong>
+   toggle (top bar) on any lab page to compare the fixed code live.</p>
+
+<div class="ok" style="margin:16px 0">
+  <strong>How to use this lab:</strong> pick a bug → read “Test it yourself” → open its page in
+  vulnerable mode and exploit it → flip Safe mode and watch the same attack fail → read the fix.
+</div>
+
+<div class="learn-list">
+  {% for b in bugs %}
+  <div class="learn-item">
+    <div style="flex:1">
+      <h3><a href="/learn/{{ b.id }}">{{ b.title }}</a></h3>
+      <div>{{ b.summary }}</div>
+      <div class="tags">
+        <span class="tag sev-{{ b.severity }}">{{ b.severity }}</span>
+        <span class="tag">{{ b.category }}</span>
+        <span class="tag">difficulty: {{ b.difficulty }}</span>
+        {% if b.server_side %}<span class="tag server">server-side / RCE-class</span>{% endif %}
+        {% for r in b.routes %}<span class="tag"><code>{{ r }}</code></span>{% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<h3 style="margin-top:28px">⚠ A note on the server-side labs</h3>
+<p>Labs tagged <span class="tag server">server-side / RCE-class</span> (command injection,
+  SSTI, path traversal, file upload) run code or read files on the machine hosting the app.
+  That's exactly why this project is <strong>run-locally-only</strong> and must never be
+  deployed to a public server.</p>
+{% endblock %}

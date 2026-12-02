@@ -1,0 +1,20 @@
+{# Reusable bits for lab pages #}
+
+{% macro lab_banner(bug_id, title) %}
+<div class="lab-banner">
+  <span class="pill {{ 'pill-safe' if safe_mode else 'pill-vuln' }}">
+    {{ 'SECURE' if safe_mode else 'VULNERABLE' }}
+  </span>
+  <span>This page is a lab.</span>
+  <a href="/learn/{{ bug_id }}">📖 How to test “{{ title }}”</a>
+  <a href="?safe={{ '0' if safe_mode else '1' }}">Switch to {{ 'vulnerable' if safe_mode else 'secure' }} view</a>
+</div>
+{% endmacro %}
+
+{% macro sqlbox(sql, label='Executed SQL') %}
+  {% if sql %}<h3>{{ label }}</h3><pre class="code">{{ sql }}</pre>{% endif %}
+{% endmacro %}
+
+{% macro errbox(error) %}
+  {% if error %}<pre class="error">{{ error }}</pre>{% endif %}
+{% endmacro %}

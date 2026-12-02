@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import lab_banner, sqlbox, errbox %}
+{% block title %}Network Check — VoltVault{% endblock %}
+{% block content %}
+{{ lab_banner("cmdi", "Command Injection") }}
+<h1>Store Network Check</h1>
+<p>Ping a store server to check connectivity.</p>
+<form method="get">
+  <label>Host</label>
+  <input type="text" name="host" value="{{ host }}" placeholder="127.0.0.1" style="max-width:520px">
+  <input type="hidden" name="safe" value="{{ '1' if safe_mode else '0' }}">
+  <button type="submit">Ping</button>
+</form>
+{% if error %}<p class="error" style="max-width:520px">{{ error }}</p>{% endif %}
+{{ sqlbox(cmd, label='Executed command') }}
+{% if output %}<h3>Output</h3><pre class="code">{{ output }}</pre>{% endif %}
+{% endblock %}

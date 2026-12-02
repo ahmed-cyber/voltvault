@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_macros.html" import lab_banner %}
+{% block title %}Config Check — VoltVault{% endblock %}
+{% block content %}
+{{ lab_banner("misconfig", "Security Misconfiguration") }}
+<h1>Security Configuration Check</h1>
+<p>Inspects the running app and the headers it sends. Red = a real misconfiguration.
+   Flip <strong>Safe mode</strong> to watch these turn green.</p>
+
+{% macro row(label, value, bad) %}
+  <tr><td>{{ label }}</td><td><code>{{ value }}</code></td>
+    <td>{% if bad %}<span class="bad-text">⚠ risk</span>{% else %}<span class="ok-text">ok</span>{% endif %}</td></tr>
+{% endmacro %}
+
+<h3>App settings</h3>
+<table>
+  <tr><th>Setting</th><th>Value</th><th>Status</th></tr>
+  {{ row("debug mode", findings.debug_mode, findings.debug_mode) }}
+  {{ row("secret_key", findings.secret_key_value, findings.secret_key_is_weak and not safe_mode) }}
+  {{ row("SESSION_COOKIE_SECURE", findings.session_cookie_secure, not findings.session_cookie_secure) }}
+  {{ row("SESSION_COOKIE_HTTPONLY", findings.session_cookie_httponly, not findings.session_cookie_httponly) }}
+  {{ row("SESSION_COOKIE_SAMESITE", findings.session_cookie_samesite, not findings.session_cookie_samesite) }}
+</table>
+
+<h3>Security response headers</h3>
+<table>
+  <tr><th>Header</th><th>Value</th><th>Status</th></tr>
+  {% for name, value in headers.items() %}
+    <tr><td>{{ name }}</td><td><code>{{ value if value else "— not set —" }}</code></td>
+      <td>{% if value %}<span class="ok-text">ok</span>{% else %}<span class="bad-text">⚠ missing</span>{% endif %}</td></tr>
+  {% endfor %}
+</table>
+
+<div class="ok" style="margin-top:16px">{{ flag }}</div>
+<p style="color:var(--muted);font-size:13px">In vulnerable mode, open <a href="/boom">/boom</a>
+  to see the interactive debug traceback a visitor gets on an error.</p>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Cart — VoltVault{% endblock %}
+{% block content %}
+<h1>Your Cart</h1>
+{% if items %}
+<table>
+  <tr><th>Item</th><th>Price</th><th>Qty</th><th>Line total</th></tr>
+  {% for it in items %}
+  <tr><td>{{ it.name }}</td><td>${{ it.price }}</td><td>{{ it.qty }}</td><td>${{ it.line }}</td></tr>
+  {% endfor %}
+  <tr><th colspan="3">Total</th><th>${{ total }}</th></tr>
+</table>
+<div style="margin-top:16px;display:flex;gap:10px">
+  <form class="inline-form" method="post" action="/checkout">
+    <button type="submit">Checkout</button>
+  </form>
+  <form class="inline-form" method="post" action="/cart/clear">
+    <button type="submit" style="background:#666">Clear cart</button>
+  </form>
+</div>
+{% if not current_user %}<p style="color:var(--muted);margin-top:10px">You'll need to
+  <a href="/login">log in</a> to check out.</p>{% endif %}
+{% else %}
+<p>Your cart is empty. <a href="/catalog">Browse parts →</a></p>
+{% endif %}
+{% endblock %}

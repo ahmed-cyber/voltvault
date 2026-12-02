@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_macros.html" import lab_banner %}
+{% block title %}Greeting — VoltVault{% endblock %}
+{% block content %}
+{{ lab_banner("xss-reflected", "Reflected XSS") }}
+<h1>Personalised Greeting</h1>
+<form method="get">
+  <label>Your name</label>
+  <input type="text" name="name" value="{{ name }}" style="max-width:520px">
+  <input type="hidden" name="safe" value="{{ '1' if safe_mode else '0' }}">
+  <button type="submit">Greet me</button>
+</form>
+{% if name %}
+  <p class="ok" style="margin-top:14px">Hello, {% if unsafe %}{{ name|safe }}{% else %}{{ name }}{% endif %}!</p>
+{% endif %}
+{% endblock %}

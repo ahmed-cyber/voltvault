@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_macros.html" import lab_banner, sqlbox, errbox %}
+{% block title %}Search — VoltVault{% endblock %}
+{% block content %}
+{{ lab_banner("sqli-union", "SQL Injection — UNION Extraction") }}
+<h1>Search Products</h1>
+<form method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="e.g. laptop" style="max-width:520px">
+  <input type="hidden" name="safe" value="{{ '1' if safe_mode else '0' }}">
+  <button type="submit">Search</button>
+</form>
+{% if rows %}
+<table>
+  <tr><th>ID</th><th>Name</th><th>Price</th><th>Description</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r[0] }}</td><td><a href="/part?id={{ r[0] }}">{{ r[1] }}</a></td>
+      <td>{{ r[2] }}</td><td>{{ r[3] }}</td></tr>
+  {% endfor %}
+</table>
+{% elif q and not error %}<p>No results.</p>{% endif %}
+{{ sqlbox(sql) }}
+{{ errbox(error) }}
+{% endblock %}

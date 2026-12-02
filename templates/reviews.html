@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import lab_banner %}
+{% block title %}Reviews — VoltVault{% endblock %}
+{% block content %}
+{{ lab_banner("xss-stored", "Stored XSS") }}
+<h1>Customer Reviews</h1>
+<form method="post" style="max-width:520px">
+  <label>Name</label><input type="text" name="author" autocomplete="off">
+  <label>Review</label><textarea name="body" rows="3"></textarea>
+  <input type="hidden" name="safe" value="{{ '1' if safe_mode else '0' }}">
+  <button type="submit" style="margin-top:10px">Post review</button>
+</form>
+<div style="margin-top:20px">
+  {% for author, body in comments %}
+  <div class="card" style="margin-bottom:10px">
+    <strong>{{ author }}</strong>
+    <p style="margin:6px 0 0">{% if unsafe %}{{ body|safe }}{% else %}{{ body }}{% endif %}</p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

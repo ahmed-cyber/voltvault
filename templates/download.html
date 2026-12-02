@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_macros.html" import lab_banner, sqlbox, errbox %}
+{% block title %}Documents — VoltVault{% endblock %}
+{% block content %}
+{{ lab_banner("path-traversal", "Path Traversal") }}
+<h1>Shop Documents</h1>
+<ul>
+  {% for f in files %}
+  <li><a href="/download?file={{ f }}{{ '&safe=1' if safe_mode else '' }}">{{ f }}</a></li>
+  {% endfor %}
+</ul>
+{% if path %}<h3>Resolved path</h3><pre class="code">{{ path }}</pre>{% endif %}
+{% if content is not none %}<h3>{{ name }}</h3><pre class="code">{{ content }}</pre>{% endif %}
+{{ errbox(error) }}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import lab_banner, sqlbox, errbox %}
+{% block title %}{{ item[1] if item else 'Product' }} — VoltVault{% endblock %}
+{% block content %}
+{{ lab_banner("sqli-blind", "SQL Injection — Error & Blind") }}
+<h1>Product Detail</h1>
+<form method="get">
+  <label>Product ID</label>
+  <input type="text" name="id" value="{{ pid }}" style="max-width:520px">
+  <input type="hidden" name="safe" value="{{ '1' if safe_mode else '0' }}">
+  <button type="submit">View</button>
+</form>
+{% if item %}
+  <div class="card product" style="margin-top:16px">
+    <h2>{{ item[1] }}</h2>
+    <div class="price">${{ item[2] }}</div>
+    <p>{{ item[3] }}</p>
+    <form class="inline-form" method="post" action="/cart/add">
+      <input type="hidden" name="id" value="{{ item[0] }}">
+      <input type="hidden" name="next" value="/part?id={{ item[0] }}">
+      <button class="btn-sm" type="submit">Add to cart</button>
+    </form>
+  </div>
+{% elif not error %}<p>Part not found.</p>{% endif %}
+{{ sqlbox(sql) }}
+{{ errbox(error) }}
+{% endblock %}

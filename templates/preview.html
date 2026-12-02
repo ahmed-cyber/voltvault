@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_macros.html" import lab_banner, errbox %}
+{% block title %}Announcement Preview — VoltVault{% endblock %}
+{% block content %}
+{{ lab_banner("ssti", "Server-Side Template Injection") }}
+<h1>Announcement Preview</h1>
+<p>Preview how a shop banner message will render.</p>
+<form method="get">
+  <label>Message</label>
+  <input type="text" name="msg" value="{{ msg }}" style="max-width:520px">
+  <input type="hidden" name="safe" value="{{ '1' if safe_mode else '0' }}">
+  <button type="submit">Preview</button>
+</form>
+{% if rendered %}<div class="card" style="margin-top:14px">{{ rendered|safe }}</div>{% endif %}
+{{ errbox(error) }}
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ bug.title }} — Learn — VoltVault{% endblock %}
+{% block content %}
+<p><a href="/learn">← All labs</a></p>
+<h1>{{ bug.title }}</h1>
+<div class="tags" style="margin-bottom:14px">
+  <span class="tag sev-{{ bug.severity }}">{{ bug.severity }}</span>
+  <span class="tag">{{ bug.category }}</span>
+  <span class="tag">difficulty: {{ bug.difficulty }}</span>
+  {% if bug.server_side %}<span class="tag server">server-side / RCE-class</span>{% endif %}
+</div>
+
+<h3>What it is</h3>
+<p>{{ bug.idea }}</p>
+
+<h3>Where to practise</h3>
+<p>
+  {% for r in bug.routes %}
+    <a class="btn btn-sm" href="{{ r }}">{{ r }} (vulnerable)</a>
+    <a class="btn btn-sm" href="{{ r }}{{ '&' if '?' in r else '?' }}safe=1" style="background:var(--ok)">{{ r }} (secure)</a>
+  {% endfor %}
+</p>
+
+<h3>Test it yourself</h3>
+<ol class="steps">
+  {% for step in bug.test_steps %}<li>{{ step }}</li>{% endfor %}
+</ol>
+
+<div class="cols2" style="margin-top:16px">
+  <div class="behave bad">
+    <h4>❌ Vulnerable behaviour</h4>
+    <p>{{ bug.bad }}</p>
+  </div>
+  <div class="behave good">
+    <h4>✅ Secure behaviour</h4>
+    <p>{{ bug.good }}</p>
+  </div>
+</div>
+
+<h3>The fix</h3>
+<p>{{ bug.fix }}</p>
+
+<p style="color:var(--muted);font-size:13px;margin-top:20px">
+  Flip <strong>Safe mode</strong> (top bar) to switch every lab, or add <code>?safe=1</code>
+  to a lab URL to switch just that view.</p>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}My Orders — VoltVault{% endblock %}
+{% block content %}
+<h1>My Orders</h1>
+<p>Signed in as <strong>{{ current_user }}</strong>.</p>
+{% if orders %}
+<table>
+  <tr><th>Order</th><th>Item</th><th>Total</th></tr>
+  {% for oid, item, total in orders %}
+  <tr><td><a href="/order?id={{ oid }}">#{{ oid }}</a></td><td>{{ item }}</td><td>${{ total }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p>You have no orders yet. <a href="/catalog">Shop →</a></p>{% endif %}
+{% endblock %}

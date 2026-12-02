@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import lab_banner %}
+{% block title %}Profile — VoltVault{% endblock %}
+{% block content %}
+{{ lab_banner("csrf", "Cross-Site Request Forgery") }}
+<h1>My Profile</h1>
+<p>Signed in as <strong>{{ username }}</strong>.</p>
+{% if saved %}<p class="ok">Email updated to <strong>{{ saved }}</strong>.</p>{% endif %}
+{% if error %}<p class="error" style="max-width:480px">{{ error }}</p>{% endif %}
+<p>Current email: <strong>{{ email }}</strong></p>
+<form method="post" style="max-width:480px">
+  <label>Change email</label>
+  <input type="text" name="email" value="{{ email }}">
+  {% if safe_mode %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endif %}
+  <input type="hidden" name="safe" value="{{ '1' if safe_mode else '0' }}">
+  <button type="submit" style="margin-top:10px">Save</button>
+</form>
+<p style="color:var(--muted);font-size:13px;margin-top:12px">
+  {% if safe_mode %}This form carries a CSRF token, so a cross-site page can't forge the request.
+  {% else %}This form has no CSRF token. Log in, then open the
+  <a href="/evil">/evil</a> page in the same browser and watch this email change by itself.{% endif %}</p>
+{% endblock %}
