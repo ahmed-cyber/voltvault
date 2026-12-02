@@ -27,18 +27,27 @@
 </ol>
 
 {% if bug.examples %}
-<h3>Example commands</h3>
-<p style="color:var(--muted);font-size:13px">Starter commands to copy, run, and adapt. Where a
-  payload is yours to work out, you'll see <code>YOUR_..._HERE</code> — fill it in.
-  (The server must be running at <code>127.0.0.1:5000</code>.)</p>
+<h3>Try it yourself, step by step</h3>
+<p style="color:var(--muted);font-size:13px">Copy the values straight into the page, or paste
+  the links into your browser. Where a payload is yours to work out, you'll see
+  <code>YOUR_..._HERE</code>. (The app must be running at <code>127.0.0.1:5000</code>.)</p>
 {% for ex in bug.examples %}
-<div class="example">
-  <div class="example-head">
-    <span>{{ ex.label }}</span>
-    <button type="button" class="copy-btn" data-code="{{ ex.code|e }}">Copy</button>
+  {% if ex.kind == 'steps' %}
+  <div class="example-steps">
+    <div class="example-steps-head">{{ ex.label }}</div>
+    <ol>
+      {% for line in ex.code.split('\n') %}<li>{{ line }}</li>{% endfor %}
+    </ol>
   </div>
-  <pre class="code">{{ ex.code }}</pre>
-</div>
+  {% else %}
+  <div class="example">
+    <div class="example-head">
+      <span>{% if ex.kind == 'url' %}🔗 {% else %}⌨️ {% endif %}{{ ex.label }}</span>
+      <button type="button" class="copy-btn" data-code="{{ ex.code|e }}">Copy</button>
+    </div>
+    <pre class="code">{{ ex.code }}</pre>
+  </div>
+  {% endif %}
 {% endfor %}
 {% endif %}
 

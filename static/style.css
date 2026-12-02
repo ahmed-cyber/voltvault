@@ -111,3 +111,10 @@ pre { padding: 12px; border-radius: 8px; white-space: pre-wrap; word-break: brea
   border-radius: 6px; padding: 3px 12px; font-size: 12px; cursor: pointer; font-weight: 600; }
 .example-head .copy-btn:hover { background: var(--brand-dark); }
 .example pre.code { margin: 0; border-radius: 0 0 8px 8px; }
+
+/* learn: walkthrough steps */
+.example-steps { margin: 10px 0; background: var(--card); border: 1px solid var(--line);
+  border-radius: 8px; padding: 10px 14px; }
+.example-steps-head { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.example-steps ol { margin: 6px 0 2px; padding-left: 22px; }
+.example-steps li { margin: 4px 0; }
